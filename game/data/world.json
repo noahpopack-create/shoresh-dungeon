@@ -1,0 +1,257 @@
+{
+ "regions": [
+  {
+   "id": "market",
+   "name": "The Old Market",
+   "bg": "bg_market",
+   "music": "market",
+   "boss": "market",
+   "foes": [
+    "jackal",
+    "jar",
+    "rat",
+    "bat"
+   ],
+   "boss_name": [
+    "הַצִּפּוֹר הַגּוֹנֶבֶת",
+    "The Thieving Bird"
+   ]
+  },
+  {
+   "id": "tunnel",
+   "name": "The Water Tunnel",
+   "bg": "bg_tunnel",
+   "music": "tunnel",
+   "boss": "tunnel",
+   "foes": [
+    "bat",
+    "snake",
+    "scorpion",
+    "jar"
+   ],
+   "boss_name": [
+    "נְחַשׁ הַמַּיִם",
+    "The Water Serpent"
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "The Forgotten Gate",
+   "bg": "bg_gate",
+   "music": "gate",
+   "boss": "gate",
+   "foes": [
+    "golem",
+    "wisp",
+    "scorpion",
+    "snake"
+   ],
+   "boss_name": [
+    "הַשִּׁכְחָה",
+    "The Forgetting"
+   ]
+  }
+ ],
+ "foes": {
+  "jackal": {
+   "n": "Dust Jackal",
+   "hp": 26,
+   "d": 6,
+   "weak": "paal",
+   "info": ""
+  },
+  "bat": {
+   "n": "Ink Bat",
+   "hp": 22,
+   "d": 5,
+   "weak": "hifil",
+   "info": "Steals the nikud from your choices"
+  },
+  "jar": {
+   "n": "Walking Jar",
+   "hp": 28,
+   "d": 6,
+   "weak": "paal",
+   "info": "Seals itself with clay at half health"
+  },
+  "rat": {
+   "n": "Market Rat",
+   "hp": 26,
+   "d": 5,
+   "weak": "hitpael",
+   "info": "Its bites also steal coins"
+  },
+  "scorpion": {
+   "n": "Lantern Scorpion",
+   "hp": 32,
+   "d": 6,
+   "weak": "hifil",
+   "info": "Every third attack is a heavy one"
+  },
+  "snake": {
+   "n": "Bronze Snake",
+   "hp": 30,
+   "d": 5,
+   "weak": "hitpael",
+   "info": "Its hits leave poison"
+  },
+  "golem": {
+   "n": "Limestone Golem",
+   "hp": 44,
+   "d": 8,
+   "weak": "hifil",
+   "info": "Strikes bounce off it (half damage)"
+  },
+  "wisp": {
+   "n": "Ink Wisp",
+   "hp": 30,
+   "d": 7,
+   "weak": "paal",
+   "info": "Attacks with sound: listen to block"
+  },
+  "boss_market": {
+   "n": "The Magpie",
+   "hp": 70,
+   "d": 8,
+   "weak": "paal",
+   "boss": true,
+   "info": "Changes its weakness as it is hurt"
+  },
+  "boss_tunnel": {
+   "n": "The Cistern Serpent",
+   "hp": 88,
+   "d": 9,
+   "weak": "hitpael",
+   "boss": true,
+   "info": "Changes its weakness as it is hurt"
+  },
+  "boss_gate": {
+   "n": "The Forgetting",
+   "hp": 110,
+   "d": 10,
+   "weak": "hifil",
+   "boss": true,
+   "info": "Changes its weakness, and steals nikud"
+  }
+ },
+ "relics": {
+  "oil": [
+   "Oil Flask",
+   "+10 max health"
+  ],
+  "ring": [
+   "Signet Ring",
+   "Hif'il burns for 2 more"
+  ],
+  "fig": [
+   "Dried Fig",
+   "Heal 4 after every battle"
+  ],
+  "quill": [
+   "Reed Pen",
+   "Combos start one step higher"
+  ],
+  "sandal": [
+   "Worn Sandal",
+   "More time for the speed bonus"
+  ],
+  "pomegranate": [
+   "Pomegranate",
+   "Hitpa'el heals 3 more"
+  ],
+  "cloak": [
+   "Traveler's Cloak",
+   "Take 25% less damage"
+  ],
+  "scale": [
+   "Honest Scale",
+   "Shop prices drop by a quarter"
+  ],
+  "bell": [
+   "Little Bell",
+   "First hint in each battle is free"
+  ],
+  "seal": [
+   "Clay Seal",
+   "Pa'al strikes for 3 more"
+  ],
+  "honey": [
+   "Honey Jar",
+   "Resting heals you fully"
+  ],
+  "cat": [
+   "Pilpel's Charm",
+   "Survive one defeat per run"
+  ]
+ },
+ "who": {
+  "ezra": [
+   "עֶזְרָא",
+   "p_ezra"
+  ],
+  "miriam": [
+   "מִרְיָם",
+   "p_miriam"
+  ],
+  "pilpel": [
+   "פִּלְפֵּל",
+   "p_pilpel"
+  ],
+  "hero": [
+   "אַתָּה",
+   "p_hero"
+  ],
+  "shikhcha": [
+   "הַשִּׁכְחָה",
+   "p_shikhcha"
+  ],
+  "merchant": [
+   "הַצִּפּוֹר",
+   "boss_market"
+  ],
+  "serpent": [
+   "הַנָּחָשׁ",
+   "boss_tunnel"
+  ]
+ },
+ "binyanim": {
+  "paal": {
+   "name": "Pa'al",
+   "icon": "ic_sword",
+   "effect": "strike",
+   "effect_name": "Strike",
+   "lesson": [
+    "The simple action.",
+    "לָבַשׁ",
+    "he wore",
+    "Pa'al strikes the enemy."
+   ],
+   "starter": 1
+  },
+  "hifil": {
+   "name": "Hif'il",
+   "icon": "ic_flame",
+   "effect": "burn",
+   "effect_name": "Burn",
+   "lesson": [
+    "Usually makes someone or something do the action. Listen for hi- at the start and a long ee inside (he, she and they).",
+    "הִלְבִּישׁ",
+    "he dressed someone",
+    "Hif'il makes the enemy burn."
+   ],
+   "starter": 2
+  },
+  "hitpael": {
+   "name": "Hitpa'el",
+   "icon": "ic_shield",
+   "effect": "shield",
+   "effect_name": "Shield",
+   "lesson": [
+    "Often something you do to yourself or with each other. Listen for hit- at the start.",
+    "הִתְלַבֵּשׁ",
+    "he got dressed",
+    "Hitpa'el shields you."
+   ]
+  }
+ }
+}

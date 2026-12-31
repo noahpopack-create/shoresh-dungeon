@@ -1,0 +1,12 @@
+{"patterns":{
+"maqtel":{"show":"מַ◌ְ◌ֵ◌","clue":"often a tool"},
+"qattal":{"show":"◌ַ◌ָּ◌","clue":"often a person's job"},
+"miqtala":{"show":"מִ◌ְ◌ָ◌ָה","clue":"often a place"},
+"qattelet":{"show":"◌ַ◌ֶּ◌ֶת","clue":"often an illness"},
+"haqtala":{"show":"הַ◌ְ◌ָ◌ָה","clue":"the action noun of hif'il"},
+"hitqattlut":{"show":"הִתְ◌ַ◌ְּ◌וּת","clue":"the action noun of hitpa'el"}},
+"extra":[
+["מַבְרֵג","screwdriver","maqtel","ב־ר־ג","screwing"],["מַחְשֵׁב","computer","maqtel","ח־שׁ־ב","thinking, calculating"],["מַצְפֵּן","compass","maqtel","צ־פ־ן","north"],["מַסְרֵק","comb","maqtel","ס־ר־ק","combing"],
+["טַבָּח","cook","qattal","ט־ב־ח","cooking, slaughtering"],["צַיָּר","painter","qattal","צ־י־ר","drawing"],["נַגָּר","carpenter","qattal","נ־ג־ר","woodwork"],["סַפָּר","barber","qattal","ס־פ־ר","cutting hair"],
+["מִסְפָּרָה","barbershop","miqtala","ס־פ־ר","cutting hair"],["מִסְעָדָה","restaurant","miqtala","ס־ע־ד","dining"],["מִכְבָּסָה","laundry (place)","miqtala","כ־ב־ס","washing clothes"],["מִרְפָּאָה","clinic","miqtala","ר־פ־א","healing"],
+["נַזֶּלֶת","runny nose","qattelet","נ־ז־ל","dripping"],["אַדֶּמֶת","rubella (red rash)","qattelet","א־ד־ם","red"],["כַּלֶּבֶת","rabies","qattelet","כ־ל־ב","dog"],["צַהֶבֶת","jaundice","qattelet","צ־ה־ב","yellow"]]}

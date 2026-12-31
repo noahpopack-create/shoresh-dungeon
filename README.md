@@ -1,0 +1,51 @@
+# Shoresh Dungeon
+
+A Hebrew-learning dungeon game for the Steam Deck. Three-letter roots are your weapons and binyanim are your moves, in tunnels under an ancient Jerusalem.
+
+## Install on a Steam Deck
+
+1. Press **Steam > Power > Switch to Desktop**.
+2. Open **Konsole** and paste this line, then press Enter:
+
+   ```
+   curl -fsSL https://raw.githubusercontent.com/noahpopack-create/shoresh-dungeon/main/install.sh | bash
+   ```
+3. Return to Gaming Mode. **Shoresh Dungeon** is in your library under Non-Steam.
+
+If it isn't in your library, open Steam in Desktop Mode and choose **Games > Add a Non-Steam Game > Shoresh Dungeon**.
+
+The first start downloads the game. After that it works offline. When a new version is on GitHub, the launcher asks before updating. Saves are kept.
+
+## Controls
+
+| Button | Action |
+|---|---|
+| X, Y, A, B | Pick that answer |
+| D-pad or stick, then A | Menus |
+| L1 | Hear it |
+| R1 | Use a hint |
+
+Keyboard: 1 to 4 for answers, arrows and Enter for menus, H to hear, J for a hint.
+
+## Hebrew takes over
+
+Menu words, subjects (he, she, we) and words you know well slowly switch from English to Hebrew. Hold **View** (Tab on a keyboard) to see the English. You can change this in Settings.
+
+## How words come back
+
+- A missed word returns twice in the same run, first soon and then later.
+- Learned words return after about 1, 3, 7 and 16 days. Each run opens with the ones that are due.
+- The same word gets harder as you learn it: read it, then hear it, then find it in Hebrew.
+- Mystery words you solve return later without their clues.
+- Nikud fades from verbs you've mastered. You can change this in Settings.
+
+## Making changes
+
+See [EXPANDING.md](EXPANDING.md). Any push that changes `game/` rebuilds the game on GitHub, and the Deck then offers the update.
+
+## Credits
+
+- Engine: [Godot](https://godotengine.org) (MIT license)
+- Fonts: Rubik, Frank Ruhl Libre, Noto Sans Hebrew, Pixelify Sans (SIL Open Font License, in `game/fonts/OFL.txt`)
+- Hebrew voices: Piper with the SASPEECH voice, and israwave, with pronunciation by Phonikud. Check the voices' licenses before selling the game.
+- Music, sound, art and code were made for this game.

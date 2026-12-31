@@ -1,0 +1,26 @@
+name: Build game
+# Any change to the game rebuilds release/game.pck, and the Steam Deck launcher then offers the update.
+on:
+  push:
+    branches: [main]
+    paths: ["game/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[built]')"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -o g.zip https://github.com/godotengine/godot/releases/download/4.5.1-stable/Godot_v4.5.1-stable_linux.x86_64.zip
+          unzip -q g.zip -d /tmp && rm g.zip && mv /tmp/Godot_v4.5.1-stable_linux.x86_64 /tmp/godot
+      - env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: GODOT=/tmp/godot tools/build.sh "$(printf '%s' "$MSG" | head -n1)"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release && git commit -m "Build game [built]" && git pull --rebase && git push

@@ -1,0 +1,81 @@
+{
+"_help":"stems: he-form | base for she/they | base for I/you/we. persons: which subjects make sense (he she i ym yf we they).",
+"roots":[
+{"id":"lbsh","root":"ל־ב־שׁ","idea":"clothing","tier":1,"verbs":[
+ {"b":"paal","he":"לָבַשׁ","sh":"לָבְשׁ","ps":"לָבַשְׁ","en":"wore","s":["she","הִיא {v} שִׂמְלָה כְּחֻלָּה","She wore a blue dress"]},
+ {"b":"hifil","he":"הִלְבִּישׁ","sh":"הִלְבִּישׁ","ps":"הִלְבַּשְׁ","en":"dressed (someone)","s":["she","אִמָּא {v} אֶת הַתִּינוֹק","Mom dressed the baby"]},
+ {"b":"hitpael","he":"הִתְלַבֵּשׁ","sh":"הִתְלַבְּשׁ","ps":"הִתְלַבַּשְׁ","en":"got dressed","s":["he","הַיֶּלֶד {v} לְבַד","The boy got dressed by himself"]}],
+ "nouns":[["לְבוּשׁ","clothing",""],["תִּלְבֹּשֶׁת","outfit, uniform",""],["הַלְבָּשָׁה","dressing; clothes (as a store section)","haqtala"]]},
+{"id":"akl","root":"א־כ־ל","idea":"eating","tier":1,"verbs":[
+ {"b":"paal","he":"אָכַל","sh":"אָכְל","ps":"אָכַלְ","en":"ate","s":["they","הֵם {v} לֶחֶם וּגְבִינָה","They ate bread and cheese"]},
+ {"b":"hifil","he":"הֶאֱכִיל","sh":"הֶאֱכִיל","ps":"הֶאֱכַלְ","en":"fed (someone)","s":["he","הוּא {v} אֶת הֶחָתוּל","He fed the cat"]}],
+ "nouns":[["אֹכֶל","food",""],["מַאֲכָל","dish, a food",""],["הַאֲכָלָה","feeding","haqtala"]]},
+{"id":"ktb","root":"כ־ת־ב","idea":"writing","tier":1,"verbs":[
+ {"b":"paal","he":"כָּתַב","sh":"כָּתְב","ps":"כָּתַבְ","en":"wrote","s":["i","{v} מִכְתָּב לְסַבָּא","I wrote a letter to Grandpa"]},
+ {"b":"hifil","he":"הִכְתִּיב","sh":"הִכְתִּיב","ps":"הִכְתַּבְ","en":"dictated","s":["he","הַמּוֹרֶה {v} מִלִּים לַתַּלְמִידִים","The teacher dictated words to the students"]},
+ {"b":"hitpael","he":"הִתְכַּתֵּב","sh":"הִתְכַּתְּב","ps":"הִתְכַּתַּבְ","en":"exchanged letters","s":["they","הֵם {v} כָּל הַקַּיִץ","They exchanged letters all summer"]}],
+ "nouns":[["מִכְתָּב","letter (mail)",""],["כַּתָּב","reporter","qattal"],["כְּתֹבֶת","address",""],["מַכְתֵּבָה","writing desk",""],["הַכְתָּבָה","dictation","haqtala"],["הִתְכַּתְּבוּת","correspondence","hitqattlut"]]},
+{"id":"zkr","root":"ז־כ־ר","idea":"memory","tier":1,"verbs":[
+ {"b":"paal","he":"זָכַר","sh":"זָכְר","ps":"זָכַרְ","en":"remembered","s":["i","{v} אֶת הַשֵּׁם שֶׁלָּהּ","I remembered her name"]},
+ {"b":"hifil","he":"הִזְכִּיר","sh":"הִזְכִּיר","ps":"הִזְכַּרְ","en":"reminded","s":["ym","{v} לִי לִקְנוֹת חָלָב","You reminded me to buy milk"]}],
+ "nouns":[["זִכָּרוֹן","memory",""],["מַזְכֶּרֶת","souvenir",""],["תִּזְכֹּרֶת","reminder",""],["מַזְכִּיר","secretary",""]]},
+{"id":"dlq","root":"ד־ל־ק","idea":"burning, fuel","tier":1,"verbs":[
+ {"b":"paal","he":"דָּלַק","sh":"דָּלְק","ps":"דָּלַקְ","en":"burned (stayed lit)","persons":["he","she","they"],"s":["he","הַנֵּר {v} כָּל הַלַּיְלָה","The candle burned all night"]},
+ {"b":"hifil","he":"הִדְלִיק","sh":"הִדְלִיק","ps":"הִדְלַקְ","en":"lit (something)","s":["she","הִיא {v} אֶת הַמְּנוֹרָה","She lit the lamp"]}],
+ "nouns":[["דֶּלֶק","fuel",""],["הַדְלָקָה","lighting (something)","haqtala"]]},
+{"id":"tschq","root":"צ־ח־ק","idea":"laughter","tier":1,"verbs":[
+ {"b":"paal","he":"צָחַק","sh":"צָחֲק","ps":"צָחַקְ","en":"laughed","s":["we","{v} כָּל הָעֶרֶב","We laughed all evening"]},
+ {"b":"hifil","he":"הִצְחִיק","sh":"הִצְחִיק","ps":"הִצְחַקְ","en":"made (someone) laugh","s":["he","הַלֵּיצָן {v} אֶת הַיְּלָדִים","The clown made the children laugh"]}],
+ "nouns":[["צְחוֹק","laughter",""],["מַצְחִיק","funny",""]]},
+{"id":"str","root":"ס־ת־ר","idea":"hiding","tier":2,"verbs":[
+ {"b":"paal","he":"סָתַר","sh":"סָתְר","ps":"סָתַרְ","en":"contradicted","odd":true,"s":["he","הַסִּפּוּר שֶׁלּוֹ {v} אֶת הָאֱמֶת","His story contradicted the truth"]},
+ {"b":"hifil","he":"הִסְתִּיר","sh":"הִסְתִּיר","ps":"הִסְתַּרְ","en":"hid (something)","s":["she","הִיא {v} אֶת הַמַּפָּה","She hid the map"]},
+ {"b":"hitpael","he":"הִסְתַּתֵּר","sh":"הִסְתַּתְּר","ps":"הִסְתַּתַּרְ","en":"went into hiding","odd":true,"note":"The ת and ס swap places: הִסְתַּתֵּר, not הִתְסַתֵּר. This happens in hitpa'el when the root starts with ס or שׁ.","s":["we","{v} מֵאֲחוֹרֵי הַקִּיר","We hid behind the wall"]}],
+ "nouns":[["סֵתֶר","secrecy",""],["מִסְתּוֹר","hiding place",""],["הַסְתָּרָה","concealment","haqtala"]]},
+{"id":"qrb","root":"ק־ר־ב","idea":"closeness","tier":2,"verbs":[
+ {"b":"hifil","he":"הִקְרִיב","sh":"הִקְרִיב","ps":"הִקְרַבְ","en":"sacrificed","odd":true,"s":["they","הֵם {v} הַרְבֵּה זְמַן לָעֲבוֹדָה","They sacrificed a lot of time for work"]},
+ {"b":"hitpael","he":"הִתְקָרֵב","sh":"הִתְקָרְב","ps":"הִתְקָרַבְ","en":"came closer","s":["he","הֶחָתוּל {v} לַדֶּלֶת","The cat came closer to the door"]}],
+ "nouns":[["קָרוֹב","near; a relative",""],["קְרָב","battle",""],["קָרְבָּן","sacrifice; victim",""],["הִתְקָרְבוּת","getting closer","hitqattlut"]]},
+{"id":"rchq","root":"ר־ח־ק","idea":"distance","tier":2,"verbs":[
+ {"b":"hifil","he":"הִרְחִיק","sh":"הִרְחִיק","ps":"הִרְחַקְ","en":"pushed (something) away","s":["he","הַשּׁוֹמֵר {v} אֶת הַכֶּלֶב","The guard pushed the dog away"]},
+ {"b":"hitpael","he":"הִתְרַחֵק","sh":"הִתְרַחֲק","ps":"הִתְרַחַקְ","en":"moved away","s":["i","{v} מֵהָאֵשׁ","I moved away from the fire"]}],
+ "nouns":[["רָחוֹק","far",""],["מֶרְחָק","distance",""],["הַרְחָקָה","removal, keeping away","haqtala"],["הִתְרַחֲקוּת","moving away","hitqattlut"]]},
+{"id":"rgsh","root":"ר־ג־שׁ","idea":"feeling","tier":2,"verbs":[
+ {"b":"hifil","he":"הִרְגִּישׁ","sh":"הִרְגִּישׁ","ps":"הִרְגַּשְׁ","en":"felt","s":["i","{v} קֹר בַּמִּנְהָרָה","I felt cold in the tunnel"]},
+ {"b":"hitpael","he":"הִתְרַגֵּשׁ","sh":"הִתְרַגְּשׁ","ps":"הִתְרַגַּשְׁ","en":"got excited","s":["they","הַיְּלָדִים {v} לִפְנֵי הַטִּיּוּל","The children got excited before the trip"]}],
+ "nouns":[["רֶגֶשׁ","emotion",""],["הַרְגָּשָׁה","feeling","haqtala"],["מְרַגֵּשׁ","moving, exciting",""],["הִתְרַגְּשׁוּת","excitement","hitqattlut"]]},
+{"id":"abr","root":"ע־ב־ר","idea":"passing across","tier":2,"verbs":[
+ {"b":"paal","he":"עָבַר","sh":"עָבְר","ps":"עָבַרְ","en":"crossed","s":["we","{v} אֶת הַגֶּשֶׁר","We crossed the bridge"]},
+ {"b":"hifil","he":"הֶעֱבִיר","sh":"הֶעֱבִיר","ps":"הֶעֱבַרְ","en":"transferred","s":["she","הִיא {v} אֶת הַכֶּסֶף","She transferred the money"]}],
+ "nouns":[["מַעֲבָר","passage",""],["עָבָר","the past",""],["מַעְבֹּרֶת","ferry",""],["הַעֲבָרָה","transfer","haqtala"]]},
+{"id":"shma","root":"שׁ־מ־ע","idea":"hearing","tier":2,"verbs":[
+ {"b":"paal","he":"שָׁמַע","sh":"שָׁמְע","ps":"שָׁמַעְ","en":"heard","persons":["he","she","i","ym","we","they"],"s":["i","{v} קוֹל מוּזָר","I heard a strange sound"]},
+ {"b":"hifil","he":"הִשְׁמִיעַ","sh":"הִשְׁמִיע","ps":"הִשְׁמַעְ","en":"played (a sound)","persons":["he","she","i","ym","we","they"],"s":["they","הֵם {v} מוּזִיקָה בַּשּׁוּק","They played music in the market"]}],
+ "nouns":[["שְׁמִיעָה","hearing",""],["שְׁמוּעָה","rumor",""],["הַשְׁמָעָה","playing (of a sound)","haqtala"]]},
+{"id":"qdm","root":"ק־ד־ם","idea":"before, forward","tier":3,"verbs":[
+ {"b":"paal","he":"קָדַם","sh":"קָדְמ","ps":"קָדַמְ","en":"came before","s":["she","הַסְּעוּדָה {v} לַמְּסִבָּה","The meal came before the party"]},
+ {"b":"hifil","he":"הִקְדִּים","sh":"הִקְדִּימ","ps":"הִקְדַּמְ","en":"arrived early","s":["we","{v} לַפְּגִישָׁה","We arrived early to the meeting"]},
+ {"b":"hitpael","he":"הִתְקַדֵּם","sh":"הִתְקַדְּמ","ps":"הִתְקַדַּמְ","en":"made progress","s":["she","הָעֲבוֹדָה {v} יָפֶה","The work made nice progress"]}],
+ "nouns":[["קָדִימָה","forward",""],["מֻקְדָּם","early",""],["הַקְדָּמָה","introduction, preface","haqtala"],["הִתְקַדְּמוּת","progress","hitqattlut"]]},
+{"id":"chlp","root":"ח־ל־ף","idea":"changing, passing","tier":3,"verbs":[
+ {"b":"paal","he":"חָלַף","sh":"חָלְפ","ps":"חָלַפְ","en":"passed by","s":["he","הַחֹרֶף {v} מַהֵר","The winter passed by quickly"]},
+ {"b":"hifil","he":"הֶחְלִיף","sh":"הֶחְלִיפ","ps":"הֶחְלַפְ","en":"replaced","s":["i","{v} אֶת הַנּוּרָה","I replaced the light bulb"]},
+ {"b":"hitpael","he":"הִתְחַלֵּף","sh":"הִתְחַלְּפ","ps":"הִתְחַלַּפְ","en":"switched places","s":["they","הַשּׁוֹמְרִים {v} בַּבֹּקֶר","The guards switched places in the morning"]}],
+ "nouns":[["חֲלִיפָה","suit",""],["תַּחֲלִיף","substitute",""],["הַחְלָפָה","replacement","haqtala"]]},
+{"id":"rkb","root":"ר־כ־ב","idea":"riding, joining parts","tier":3,"verbs":[
+ {"b":"paal","he":"רָכַב","sh":"רָכְב","ps":"רָכַבְ","en":"rode","s":["she","הִיא {v} עַל סוּס","She rode a horse"]},
+ {"b":"hifil","he":"הִרְכִּיב","sh":"הִרְכִּיב","ps":"הִרְכַּבְ","en":"assembled","odd":true,"s":["he","אַבָּא {v} אֶת הָאָרוֹן","Dad assembled the closet"]}],
+ "nouns":[["רֶכֶב","vehicle",""],["רַכֶּבֶת","train",""],["מֶרְכָּבָה","chariot",""],["הַרְכָּבָה","assembly","haqtala"]]},
+{"id":"ptch","root":"פ־ת־ח","idea":"opening","tier":3,"verbs":[
+ {"b":"paal","he":"פָּתַח","sh":"פָּתְח","ps":"פָּתַחְ","en":"opened","persons":["he","she","i","ym","we","they"],"s":["he","הוּא {v} אֶת הַשַּׁעַר","He opened the gate"]},
+ {"b":"hitpael","he":"הִתְפַּתֵּחַ","sh":"הִתְפַּתְּח","ps":"הִתְפַּתַּחְ","en":"developed","persons":["he","she","i","ym","we","they"],"s":["she","הָעִיר {v} מַהֵר","The city developed quickly"]}],
+ "nouns":[["מַפְתֵּחַ","key","maqtel"],["פֶּתַח","opening, doorway",""],["פְּתִיחָה","opening (the act)",""],["הִתְפַּתְּחוּת","development","hitqattlut"]]},
+{"id":"qlt","root":"ק־ל־ט","idea":"taking in","tier":3,"verbs":[
+ {"b":"paal","he":"קָלַט","sh":"קָלְט","ps":"קָלַטְ","en":"absorbed","s":["she","הָאֲדָמָה {v} אֶת הַגֶּשֶׁם","The ground absorbed the rain"]},
+ {"b":"hifil","he":"הִקְלִיט","sh":"הִקְלִיט","ps":"הִקְלַטְ","en":"recorded","s":["he","הַזַּמָּר {v} שִׁיר חָדָשׁ","The singer recorded a new song"]}],
+ "nouns":[["מִקְלָט","shelter",""],["הַקְלָטָה","recording","haqtala"]]},
+{"id":"kns","root":"כ־נ־ס","idea":"entering, gathering","tier":3,"verbs":[
+ {"b":"hifil","he":"הִכְנִיס","sh":"הִכְנִיס","ps":"הִכְנַסְ","en":"put in","s":["i","{v} אֶת הַסֵּפֶר לַתִּיק","I put the book in the bag"]},
+ {"b":"hitpael","he":"הִתְכַּנֵּס","sh":"הִתְכַּנְּס","ps":"הִתְכַּנַּסְ","en":"gathered together","persons":["they","we"],"s":["they","הַחֲבֵרִים {v} בַּבַּיִת","The friends gathered at the house"]}],
+ "nouns":[["כְּנִיסָה","entrance",""],["כֶּנֶס","conference",""],["הַכְנָסָה","income; putting in","haqtala"]]}
+]}
