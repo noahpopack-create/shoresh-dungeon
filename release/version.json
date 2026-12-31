@@ -1,7 +1,7 @@
 {
- "build": 2,
- "version": "1.0.0",
- "notes": "",
- "size": 14695188,
- "sha256": "96c2a24417f92d4de17fc6a48fe93aea9d14870080246aa94bffd61dea91752a"
+ "build": 3,
+ "version": "1.1.0",
+ "notes": "Laptop version with keyboard and mouse, Steam cover art",
+ "size": 14762056,
+ "sha256": "e6d96b440f3b8ea135327135efae45dd2d5cb65ffd6edaef073e0c1e086941ff"
 }
