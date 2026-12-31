@@ -2,6 +2,11 @@
 
 A Hebrew-learning dungeon game for the Steam Deck and Windows laptops. Three-letter roots are your weapons and binyanim are your moves, in tunnels under an ancient Jerusalem.
 
+## Download
+
+- **Windows:** [ShoreshDungeon-Windows.zip](https://github.com/noahpopack-create/shoresh-dungeon/raw/main/release/ShoreshDungeon-Windows.zip) ([how to install](#install-on-a-windows-laptop))
+- **Steam Deck:** [use the one-line installer](#install-on-a-steam-deck)
+
 ## Install on a Steam Deck
 
 1. Press **Steam > Power > Switch to Desktop**.
