@@ -1,6 +1,6 @@
 # Shoresh Dungeon
 
-A Hebrew-learning dungeon game for the Steam Deck. Three-letter roots are your weapons and binyanim are your moves, in tunnels under an ancient Jerusalem.
+A Hebrew-learning dungeon game for the Steam Deck and Windows laptops. Three-letter roots are your weapons and binyanim are your moves, in tunnels under an ancient Jerusalem.
 
 ## Install on a Steam Deck
 
@@ -16,6 +16,18 @@ If it isn't in your library, open Steam in Desktop Mode and choose **Games > Add
 
 The first start downloads the game. After that it works offline. When a new version is on GitHub, the launcher asks before updating. Saves are kept.
 
+## Install on a Windows laptop
+
+1. Download [ShoreshDungeon-Windows.zip](https://github.com/noahpopack-create/shoresh-dungeon/raw/main/release/ShoreshDungeon-Windows.zip).
+2. Right-click it and choose **Extract All**.
+3. Open **ShoreshDungeon**. Windows may warn that it doesn't recognize the app, because it isn't signed. Choose **More info > Run anyway**.
+
+It downloads the game on the first start and asks about updates the same way. Progress is saved separately on each device.
+
+## Cover art
+
+If you add the game to Steam, it fills in its own cover art the next time it starts. Restart Steam to see it. The pictures are in `game/steam/`, and `tools/covers.py` makes them.
+
 ## Controls
 
 | Button | Action |
@@ -25,7 +37,7 @@ The first start downloads the game. After that it works offline. When a new vers
 | L1 | Hear it |
 | R1 | Use a hint |
 
-Keyboard: 1 to 4 for answers, arrows and Enter for menus, H to hear, J for a hint.
+Keyboard: 1 to 4 for answers, arrows and Enter for menus, Esc to go back, H to hear, J for a hint, E for English in conversations, F11 for window or full screen. A mouse works everywhere too. The button pictures change to match what you're using.
 
 ## Hebrew takes over
 

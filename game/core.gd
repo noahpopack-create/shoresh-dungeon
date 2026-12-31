@@ -90,6 +90,7 @@ func menu_open() -> int:
 	if s.menus == "english": return 0
 	return menu_order.size() if s.menus == "hebrew" else mini(menu_order.size(), maxi(0, (strength() - 4) / 2))
 func tl(en: String) -> String:
+	if en == "Press Enter to begin": return tl("Press A to begin").replace(" A ", " Enter ")
 	if not menu_he.has(en) or menu_order.find(en) >= menu_open(): return en
 	return menu_he[en]
 ## Prompts: "He lit the candle" becomes "הוּא lit the נֵר" once you know those words.

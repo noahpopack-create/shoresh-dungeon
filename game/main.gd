@@ -12,10 +12,12 @@ func _ready() -> void:
 	auto = "--autoplay" in OS.get_cmdline_user_args()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="): _shots(a.substr(8))
+	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--speed="): speed = float(a.substr(8)); Engine.time_scale = speed
 		if a.begins_with("--demo="): demo.call_deferred(a.substr(7)); return
 		if a.begins_with("--acc="): auto_acc = float(a.substr(6))
 	if auto: _autoplay()
+	else: preload("res://game/steam_art.gd").install()
 	flow()
 func flow() -> void:
 	await title()
@@ -28,7 +30,7 @@ func title() -> void:
 	bg("bg_title"); song("title")
 	outline(label(hud, "Shoresh Dungeon", Rect2(140, 70, 1000, 120), 96, "gold", HORIZONTAL_ALIGNMENT_CENTER, px_f), 20)
 	outline(label(hud, "מַסַּע הַשֳּׁרָשִׁים", Rect2(140, 185, 1000, 80), 58, "cream"), 14)
-	var l := outline(label(hud, "Press A to begin", Rect2(340, 640, 600, 60), 34)); hit(hud, Rect2(0, 0, 1280, 800), "a")
+	var l := outline(prompt(hud, "Press A to begin", "Press Enter to begin", Rect2(340, 640, 600, 60), 34)); hit(hud, Rect2(0, 0, 1280, 800), "a")
 	var tw := create_tween().set_loops(); tw.tween_property(l, "modulate:a", 0.3, 0.9); tw.tween_property(l, "modulate:a", 1.0, 0.9)
 	outline(label(hud, "Version " + version(), Rect2(20, 756, 400, 32), 18, "sand", HORIZONTAL_ALIGNMENT_LEFT), 6)
 	await until(["a", "start"]); tw.kill(); play("ok"); await fade(true)
@@ -54,7 +56,7 @@ func new_menu_words() -> void:
 	core.s["menu_seen"] = n; core.save(); var ls: Array = core.menu_order.slice(had, n).slice(-4); var c := Control.new(); c.size = Vector2(1280, 800); c.mouse_filter = MOUSE_FILTER_IGNORE; over.add_child(c)
 	panel(c, Rect2(240, 150, 800, 480), "ui_parch"); label(c, "These menu words are now Hebrew", Rect2(280, 176, 720, 60), 38, "orange", HORIZONTAL_ALIGNMENT_CENTER, px_f)
 	for i in ls.size(): label(c, core.menu_he[ls[i]], Rect2(640, 250 + i * 66, 360, 58), 38, "ink"); label(c, ls[i] + " ", Rect2(280, 250 + i * 66, 350, 58), 26, "brown")
-	label(c, "Hold the View button to see the English", Rect2(280, 520, 720, 34), 22, "brown"); hint_bar(c, [["a", "Got it"]], 566, 1010); hit(c, Rect2(240, 150, 800, 400), "a"); await until(["a"]); play("page"); c.queue_free()
+	prompt(c, "Hold the View button to see the English", "Hold Tab to see the English", Rect2(280, 520, 720, 34), 22, "brown"); hint_bar(c, [["a", "Got it"]], 566, 1010); hit(c, Rect2(240, 150, 800, 400), "a"); await until(["a"]); play("page"); c.queue_free()
 func talk() -> void:
 	wipe(hud); var who := ["ezra", "miriam", "pilpel"]; var i := await menu(hud, [{"t":"עֶזְרָא","icon":"p_ezra","isc":2.0,"sub":"The old scribe"},{"t":"מִרְיָם","icon":"p_miriam","isc":2.0,"sub":"From the market"},{"t":"פִּלְפֵּל","icon":"p_pilpel","isc":2.0,"sub":"Pepper the cat"}], [Rect2(80, 120, 350, 150), Rect2(465, 120, 350, 150), Rect2(850, 120, 350, 150)])
 	if i < 0: return
@@ -170,7 +172,7 @@ func ask(q: Dictionary, o := {}) -> Dictionary:
 	for i in n:
 		var op = q.options[i]; var p := panel(over, Rect2(20 + i * (w + 12), 654, w, 100), "ui_card"); var tx: String = op.t
 		if op.he and (q.get("fade", false) or o.get("nonikud", false)): tx = core.strip(tx)
-		pic(p, "btn_" + FACE[i], Vector2(10, 34), 2); label(p, tx, Rect2(48, 6, w - 62, 88), 46 if op.he else 26, "ink"); hit(over, Rect2(p.position, p.size), FACE[i]); cards.append(p)
+		btn(p, "btn_" + FACE[i], "key_%d" % (i + 1), Vector2(10, 34)); label(p, tx, Rect2(48, 6, w - 62, 88), 46 if op.he else 26, "ink"); hit(over, Rect2(p.position, p.size), FACE[i]); cards.append(p)
 		p.position.y += 170; create_tween().tween_property(p, "position:y", 654.0, 0.22 + i * 0.05).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var foot := Control.new(); over.add_child(foot); var bar_items := [["l", "Hear"]] if q.kind != "verb" and not q.get("quiet", false) else []
 	if o.get("hints", true) and R.has("hints") and n > 2: bar_items.append(["r", "Hint (%s)" % ("free" if B.get("freehint", false) else str(R.hints))])

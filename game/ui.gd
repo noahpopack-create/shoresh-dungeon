@@ -10,8 +10,10 @@ var cur_music := ""; var texc := {}; var anims := []; var glows := []; var t := 
 var core
 var motes := []; var fogs := []; var backs := []; var back_anim: Sprite2D = null
 var stick := Vector2.ZERO; var shake := 0.0
+var kb := false; var prompts := []; var moved := -9.0   # kb: show keyboard keys instead of controller buttons
 
 func _setup() -> void:
+	kb = Input.get_connected_joypads().is_empty() and OS.get_environment("SteamDeck") != "1"
 	set_anchors_preset(PRESET_FULL_RECT)
 	ui_f = _font("Rubik", 500); he_f = _font("FrankRuhlLibre", 600); px_f = _font("PixelifySans", 600)
 	var th := Theme.new(); th.default_font = ui_f; th.default_font_size = 26; theme = th
@@ -71,12 +73,27 @@ func panel(par: Node, r: Rect2, skin := "ui_panel") -> Panel:
 func pic(par: Node, n: String, pos: Vector2, sc := 3.0) -> TextureRect:
 	var x := TextureRect.new(); x.texture = art(n); x.texture_filter = TEXTURE_FILTER_NEAREST; x.stretch_mode = TextureRect.STRETCH_SCALE; x.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	x.position = pos; x.size = x.texture.get_size() * sc; x.mouse_filter = MOUSE_FILTER_IGNORE; par.add_child(x); return x
+## A button prompt that switches between controller and keyboard pictures.
+func btn(par: Node, pad: String, key: String, pos: Vector2) -> void:
+	var x := pic(par, key if kb else pad, pos, 2); prompts.append([x, pad, key])
+## Text that names a button, in a controller and a keyboard version.
+func prompt(par: Node, pad: String, key: String, r: Rect2, sz := 26, c := "cream") -> Label:
+	var l := label(par, key if kb else pad, r, sz, c); prompts.append([l, pad, key]); return l
+func use_keys(on: bool) -> void:
+	if on == kb: return
+	kb = on; prompts = prompts.filter(func(p): return is_instance_valid(p[0]))
+	for p in prompts:
+		var n: String = p[2] if on else p[1]
+		if p[0] is TextureRect: p[0].texture = art(n)
+		else:
+			p[0].text = core.tl(n)
+			if p[0].has_meta("en"): p[0].set_meta("en", n); p[0].set_meta("he", core.tl(n))
 func dim(a := 0.6) -> void:
 	var r := ColorRect.new(); r.color = Color(0.08, 0.05, 0.12, a); r.size = Vector2(1280, 800); r.mouse_filter = MOUSE_FILTER_IGNORE; hud.add_child(r)
 func wipe(n: Node) -> void:
 	for c in n.get_children(): n.remove_child(c); c.queue_free()
 func bg(n: String) -> void:
-	wipe(stage); wipe(hud); wipe(over); anims.clear(); glows.clear(); motes.clear(); fogs.clear(); backs.clear(); back_anim = null
+	wipe(stage); wipe(hud); wipe(over); anims.clear(); glows.clear(); motes.clear(); fogs.clear(); prompts = prompts.filter(func(p): return is_instance_valid(p[0])); backs.clear(); back_anim = null
 	var s := Sprite2D.new(); s.texture = art(n); s.centered = false; s.scale = Vector2(4, 4); s.texture_filter = TEXTURE_FILTER_NEAREST; stage.add_child(s)
 	var lamps = JSON.parse_string(FileAccess.get_file_as_string("res://game/art/lamps.json")) if FileAccess.file_exists("res://game/art/lamps.json") else {}
 	if lamps is Dictionary and ResourceLoader.exists("res://game/art/glow.png"):
@@ -162,18 +179,34 @@ func peek(on: bool, n: Node = self) -> void:
 			var z: Vector2 = c.size; c.text = c.get_meta("en" if on else "he"); c.text_direction = Control.TEXT_DIRECTION_LTR if on else Control.TEXT_DIRECTION_RTL; c.add_theme_font_override("font", ui_f if on else he_f); c.size = z
 		peek(on, c)
 func _input(e: InputEvent) -> void:
-	if (e is InputEventJoypadButton and e.button_index == JOY_BUTTON_BACK) or (e is InputEventKey and e.keycode == KEY_TAB and not e.echo): peek(e.pressed); return
+	if e is InputEventMouseMotion: moved = t; return
+	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and absf(e.axis_value) > 0.6): use_keys(false)
+	elif e is InputEventKey: use_keys(true)
+	# letters go by their place on the keyboard, so they also work while it is set to Hebrew
+	var key: int = 0 if not e is InputEventKey else (e.physical_keycode if e.physical_keycode else e.keycode)
+	if (e is InputEventJoypadButton and e.button_index == JOY_BUTTON_BACK) or (key == KEY_TAB and not e.echo): peek(e.pressed); return
 	var id := ""
 	if e is InputEventJoypadButton and e.pressed:
 		id = {JOY_BUTTON_A:"a",JOY_BUTTON_B:"b",JOY_BUTTON_X:"x",JOY_BUTTON_Y:"y",JOY_BUTTON_LEFT_SHOULDER:"l",JOY_BUTTON_RIGHT_SHOULDER:"r",JOY_BUTTON_START:"start",JOY_BUTTON_DPAD_UP:"up",JOY_BUTTON_DPAD_DOWN:"down",JOY_BUTTON_DPAD_LEFT:"left",JOY_BUTTON_DPAD_RIGHT:"right"}.get(e.button_index, "")
-	elif e is InputEventKey and e.pressed and not e.echo:
-		id = {KEY_1:"x",KEY_2:"y",KEY_3:"a",KEY_4:"b",KEY_ENTER:"a",KEY_SPACE:"a",KEY_BACKSPACE:"b",KEY_ESCAPE:"start",KEY_H:"l",KEY_J:"r",KEY_UP:"up",KEY_DOWN:"down",KEY_LEFT:"left",KEY_RIGHT:"right"}.get(e.keycode, "")
+	elif key and e.pressed and not e.echo:
+		if key == KEY_F11: full_screen(); return
+		id = {KEY_1:"x",KEY_2:"y",KEY_3:"a",KEY_4:"b",KEY_KP_1:"x",KEY_KP_2:"y",KEY_KP_3:"a",KEY_KP_4:"b",KEY_H:"l",KEY_J:"r",KEY_UP:"up",KEY_DOWN:"down",KEY_LEFT:"left",KEY_RIGHT:"right"}.get(key, "")
+		# while a question is open only 1 to 4 answer, so Enter can't pick one by accident
+		if id == "" and not get("asking"): id = {KEY_ENTER:"a",KEY_KP_ENTER:"a",KEY_SPACE:"a",KEY_ESCAPE:"b",KEY_BACKSPACE:"b",KEY_E:"y"}.get(key, "")
 	if id != "": pressed.emit(id)
+## F11: window or full screen. The launcher reads the same file next time.
+func full_screen() -> void:
+	var full := DisplayServer.window_get_mode() >= DisplayServer.WINDOW_MODE_FULLSCREEN
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if full: FileAccess.open("user://windowed", FileAccess.WRITE)
+	else: DirAccess.remove_absolute(ProjectSettings.globalize_path("user://windowed"))
 
 func hit(par: Node, r: Rect2, id: String) -> void:
 	var b := Button.new(); b.flat = true; b.position = r.position; b.size = r.size; b.focus_mode = FOCUS_NONE
 	for st in ["normal","hover","pressed","focus"]: b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	b.pressed.connect(func(): pressed.emit(id)); par.add_child(b)
+	if id.begins_with("#"): b.mouse_entered.connect(func(): if t - moved < 0.2: pressed.emit("~" + id.substr(1)))
 func play(n: String) -> void:
 	for p in sfx:
 		if not p.playing: p.stream = load("res://game/audio/s_%s.ogg" % n); p.volume_db = linear_to_db(0.7); p.play(); return
@@ -190,7 +223,7 @@ func hint_bar(par: Node, items: Array, y := 752.0, right := 1256.0) -> void:
 	var x := right
 	for i in range(items.size() - 1, -1, -1):
 		var it = items[i]; var shown: String = core.tl(it[1]); var w := (he_f if is_he(shown) else ui_f).get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x + 10
-		x -= w; outline(label(par, it[1], Rect2(x, y, w, 36), 22, "cream", HORIZONTAL_ALIGNMENT_LEFT)); x -= 38; pic(par, "btn_" + it[0], Vector2(x, y + 2), 2); hit(par, Rect2(x, y - 4, w + 38, 44), it[0]); x -= 20
+		x -= w; outline(label(par, it[1], Rect2(x, y, w, 36), 22, "cream", HORIZONTAL_ALIGNMENT_LEFT)); x -= 38; btn(par, "btn_" + it[0], "key_" + it[0], Vector2(x, y + 2)); hit(par, Rect2(x, y - 4, w + 38, 44), it[0]); x -= 20
 func until(ids: Array) -> String:
 	while true:
 		var k: String = await pressed
@@ -212,7 +245,10 @@ func menu(par: Node, items: Array, rects: Array, start := 0, back := true, onmov
 		for i in ps.size(): ps[i].add_theme_stylebox_override("panel", box("ui_card_sel" if i == cur else "ui_card"))
 		if onmove.is_valid(): onmove.call(cur)
 		var k: String = await pressed
-		if k.begins_with("#"): 
+		if k.begins_with("~"):
+			if int(k.substr(1)) < items.size() and int(k.substr(1)) != cur: cur = int(k.substr(1)); play("move")
+			continue
+		if k.begins_with("#"):
 			cur = int(k.substr(1)); k = "a"
 			if cur >= items.size(): cur = 0; continue
 		if k == "a":

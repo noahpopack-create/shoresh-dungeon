@@ -1,5 +1,5 @@
 extends Control
-## Small program that stays on the Steam Deck. It checks the GitHub repo for a newer build,
+## Small program that stays on the Steam Deck or laptop. It checks the GitHub repo for a newer build,
 ## asks before updating, downloads and verifies it, then starts the game. Works offline once installed.
 const DEFAULT_REPO := "noahpopack-create/shoresh-dungeon"
 const DIR := "user://game/"
@@ -17,7 +17,7 @@ func _ready() -> void:
 	base = "https://raw.githubusercontent.com/%s/main/release/" % repo
 	for a in args:
 		if a.begins_with("--base="): base = a.substr(7)
-	if not "--windowed" in args: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if not "--windowed" in args and not FileAccess.file_exists("user://windowed"): DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	req = HTTPRequest.new(); req.use_threads = true; add_child(req); await run()
 func run() -> void:
 	var have := _have()
@@ -78,12 +78,13 @@ func start() -> bool:
 	return get_tree().change_scene_to_file("res://game/main.tscn") == OK
 
 func _ui() -> void:
-	RenderingServer.set_default_clear_color(Color("#141226")); var ic := TextureRect.new(); ic.texture = load("res://launcher/icon.png"); ic.position = Vector2(512, 90); ic.size = Vector2(256, 256); ic.texture_filter = TEXTURE_FILTER_NEAREST; add_child(ic)
+	RenderingServer.set_default_clear_color(Color("#141226")); var bk := TextureRect.new(); bk.texture = load("res://launcher/back.png"); bk.texture_filter = TEXTURE_FILTER_NEAREST; bk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; bk.size = Vector2(1280, 800); bk.modulate = Color(0.34, 0.34, 0.4); add_child(bk)
+	var ic := TextureRect.new(); ic.texture = load("res://launcher/icon.png"); ic.position = Vector2(512, 84); ic.size = Vector2(256, 256); ic.texture_filter = TEXTURE_FILTER_NEAREST; add_child(ic)
 	_lab("Shoresh Dungeon", 360, 64, "#ffc84f"); info = _lab("", 450, 36, "#fff4d6"); note = _lab("", 506, 24, "#cbab82"); note.size.y = 90
 	track = ColorRect.new(); track.color = Color("#34305c"); track.position = Vector2(340, 610); track.size = Vector2(600, 20); track.visible = false; add_child(track); fill = ColorRect.new(); fill.color = Color("#ee8f2c"); fill.size = Vector2(0, 20); track.add_child(fill)
 	row = HBoxContainer.new(); row.position = Vector2(0, 640); row.size = Vector2(1280, 80); row.alignment = BoxContainer.ALIGNMENT_CENTER; row.add_theme_constant_override("separation", 24); add_child(row)
 func _lab(x: String, y: float, z: int, c: String) -> Label:
-	var l := Label.new(); l.text = x; l.position = Vector2(140, y); l.size = Vector2(1000, 60); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.add_theme_font_size_override("font_size", z); l.add_theme_color_override("font_color", Color(c)); add_child(l); return l
+	var l := Label.new(); l.text = x; l.position = Vector2(140, y); l.size = Vector2(1000, 60); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.add_theme_font_size_override("font_size", z); l.add_theme_color_override("font_color", Color(c)); l.add_theme_color_override("font_outline_color", Color("#141226")); l.add_theme_constant_override("outline_size", 10); add_child(l); return l
 func choose(o: Array) -> int:
 	btns.clear(); cur = 0
 	for i in o.size(): var b := Button.new(); b.text = "  %s  " % o[i]; b.custom_minimum_size = Vector2(240, 72); b.add_theme_font_size_override("font_size", 30); b.focus_mode = FOCUS_NONE; b.pressed.connect(func(): chosen.emit(i)); row.add_child(b); btns.append(b)
