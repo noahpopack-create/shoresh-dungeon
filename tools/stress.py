@@ -1,7 +1,7 @@
 """Adds stress marks (U+05AB) so the voice says LEchem, kaTAVti, hilBIsha. Default is the last syllable."""
 import re,unicodedata
 S='\u05ab'; V='ְֱֲֳִֵֶַָׇֹֻ'; N=re.compile('[\u0591-\u05c7]')
-SAY={"קָרְבָּן":"קוֹרְבָּן","הַשִּׁכְחָה":"הַשִּׁכֶחָה","הַמַּטְבְּעוֹת":"הַמַּטְבֵּעוֹת"}                               # spelled one way, said another
+SAY={"כָּל":"כֹּל","קָרְבָּן":"קוֹרְבָּן","הַשִּׁכְחָה":"הַשִּׁכֶחָה","הַמַּטְבְּעוֹת":"הַמַּטְבֵּעוֹת"}                               # spelled one way, said another
 LAST={"מֵעַל","אַחַר"}
 PENULT={"בָּאתָ","בָּאתִי","כָּכָה","לָמָּה","כַּמָּה","אֵיפֹה","הֵנָּה","הָאֵלֶּה","מוּזִיקָה","לַיְלָה","הַלַּיְלָה","יָמִינָה","קָדִימָה","אֲנַחְנוּ","מֵאֵיפֹה","הַבַּיְתָה"}
 HIF=set()                                                  # she/they hif'il forms, filled by voice.py

@@ -1,4 +1,4 @@
-"""Composes the original soundtrack and sound effects (numpy only). Free to use: made for this game."""
+"""Makes the sound effects (numpy only). The music is in score.py. Free to use: made for this game."""
 import numpy as np,os,subprocess
 from scipy.signal import lfilter,butter,sosfilt
 SR=44100; R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); O=R+"/game/audio/"
@@ -60,14 +60,6 @@ def track(name,bpm,root,sc,bars,rhythm,dv,lead,bass=True,busy=.5,dr=.5,sw=0):
     save(echo(L,b*.75),name)
 if __name__=="__main__":
     os.makedirs(O,exist_ok=True)
-    track("m_title",66,62,HIJ,32,MAQ,.25,"ney",busy=.3,dr=.7)
-    track("m_camp",76,57,NAH,32,MAQ,.3,"both",busy=.45,sw=.05)
-    track("m_market",104,62,HIJ,32,MAQ,.6,"both",busy=.6)
-    track("m_tunnel",72,55,HUS,32,SAI,.3,"both",busy=.3,dr=.8)
-    track("m_gate",84,52,HIJ,32,SAI,.55,"both",busy=.45,dr=.9)
-    track("m_battle",132,62,HIJ,32,MAL,.85,"oud",busy=.75,dr=.4)
-    track("m_boss",148,57,HIJ,32,MAL,1.0,"both",busy=.85,dr=.8)
-    track("m_shop",96,60,NAH,16,SAI,.45,"oud",busy=.65,dr=.2,sw=.08)
     def fx(n,*parts,T=1.0):
         L=np.zeros((int(T*SR),2)); [add(L,x[:max(0,len(L)-int(a*SR))],a) for a,x in parts]; L[-2000:]*=np.linspace(1,0,2000)[:,None]; save(L,"s_"+n,3)
     t=lambda d:np.arange(int(SR*d))/SR

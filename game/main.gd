@@ -20,11 +20,29 @@ func _ready() -> void:
 	else: preload("res://game/steam_art.gd").install()
 	flow()
 func flow() -> void:
-	await title()
+	while true:
+		await title()
+		var n: int = await start_menu()
+		if n < 0: continue
+		if n < 9: await adventure(n)
+		else: break
 	if not core.s.seen.has("intro"):
 		bg("bg_camp"); song("camp"); await scene("intro"); core.s.seen["intro"] = true; core.save()
 	while true: await camp()
 
+## The new walkable area comes first; the card-battle dungeon is still there.
+func start_menu() -> int:
+	bg("bg_title"); fade(false); var at := int(core.s.get("adv", 0)); var it := []
+	if at > 0: it.append({"t":"Continue","icon":"tk_lbsh"})
+	it += [{"t":"The Cold Night","sub":"New: walk, watch and use words","icon":"tk_dlq"}, {"t":"The tunnels","sub":"The first version, with maps and cards","icon":"ic_sword"}, {"t":"Quit","icon":"ic_cross_x"}]; var rs := []
+	for i in it.size(): rs.append(Rect2(370, 230 + i * 116, 540, 100))
+	var k: int = await menu(hud, it, rs, 0); await fade(true)
+	if k < 0: return -1
+	if at > 0: k -= 1
+	if k == 2: core.save(); get_tree().quit()
+	return at if k < 0 else (0 if k == 0 else 9)
+func adventure(from := 0, robot := false, wrong := 0.0) -> void:
+	var a = preload("res://game/adventure.gd").new(); a.bot = robot; a.bot_wrong = wrong; a.start(self, from); await a.over; await fade(true); a.queue_free(); wipe(hud); wipe(over)
 # ---------- title, camp, book, settings ----------
 func title() -> void:
 	bg("bg_title"); song("title")
@@ -565,7 +583,7 @@ func _autoplay() -> void:
 func _shots(dir: String) -> void:
 	var i := 0; var last := ""
 	while true:
-		await get_tree().create_timer(0.7, true, false, true).timeout
+		await get_tree().create_timer(0.5, true, false, true).timeout
 		await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_jpg("%s/%04d.jpg" % [dir, i], 0.7); i += 1
 ## Records a chosen moment for previews: --demo=battle:golem or --demo=cin:cin_gate_in
 func demo(what: String) -> void:
@@ -573,6 +591,7 @@ func demo(what: String) -> void:
 	for k in LESSON_KEYS(): core.s.seen[k] = true
 	R = {"reg":int(a[2]) if a.size() > 2 else 0,"roots":[core.root_by("lbsh"), core.root_by("ktb"), core.root_by("str")],"hp":50,"max":50,"coins":30,"hints":3,"relics":{},"step":2,"path":0,"map":[["battle"]],"used":{},"log":[]}
 	match a[0]:
+		"adv": await adventure(int(a[1]) if a.size() > 1 else 0, true, float(a[2]) if a.size() > 2 else 0.0)
 		"cin": await cinematic(a[1])
 		"battle": await battle(a[1], false)
 		"camp":

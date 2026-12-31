@@ -43,6 +43,12 @@ for sc in s["scenes"].values():
     for who,t,_ in sc: jobs[who+"|"+t]=(who,t)
 for who,ls in s["chat"].items():
     for t,_ in ls: jobs[who+"|"+t]=(who,t)
+AD=J("adventure.json")
+for r in AD["verbs"].values():
+    for v in r.values(): w(v["w"])
+for t in AD["nouns"].values(): w(t)
+for t in AD["lines"].values(): l(t)
+for who,t in AD["talk"].values(): jobs[who+"|"+t]=(who,t)
 SP=dict(hero=(1.0,1.12),ezra=(1.25,.90),merchant=(1.1,1.25),serpent=(1.35,.78),shikhcha=(1.45,.72))
 def make(k,t):
     t=stress.mark(t)

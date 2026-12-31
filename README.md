@@ -33,6 +33,12 @@ It downloads the game on the first start and asks about updates the same way. Pr
 
 If you add the game to Steam, it fills in its own cover art the next time it starts. Restart Steam to see it. The pictures are in `game/steam/`, and `tools/covers.py` makes them.
 
+## The Cold Night
+
+The first walkable area. You learn each word by seeing it happen, then use it on people, animals and monsters. A verb is a **root** (left and right) in a **binyan** (up and down), and whatever you pick is acted out. Its words are in `game/data/adventure.json`, and the story is in `game/adventure.gd`.
+
+- Walk: left stick or arrows (or A and D). Use or speak: A or Enter. Hear a word, or replay how you learned it: left shoulder button or H.
+
 ## Controls
 
 | Button | Action |
@@ -65,4 +71,5 @@ See [EXPANDING.md](EXPANDING.md). Any push that changes `game/` rebuilds the gam
 - Engine: [Godot](https://godotengine.org) (MIT license)
 - Fonts: Rubik, Frank Ruhl Libre, Noto Sans Hebrew, Pixelify Sans (SIL Open Font License, in `game/fonts/OFL.txt`)
 - Hebrew voices: Piper with the SASPEECH voice, and israwave, with pronunciation by Phonikud. Check the voices' licenses before selling the game.
-- Music, sound, art and code were made for this game.
+- Music was written for this game and is played with the FluidR3 instrument sounds by Frank Wen (MIT license). `tools/score.py` makes it.
+- Sound effects, art and code were made for this game.
