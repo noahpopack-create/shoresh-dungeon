@@ -49,6 +49,12 @@ func _have() -> Dictionary:
 	if FileAccess.file_exists(DIR + "installed.json") and FileAccess.file_exists(DIR + "game.pck"):
 		var d = JSON.parse_string(FileAccess.get_file_as_string(DIR + "installed.json"))
 		if d is Dictionary and d.has("build"): d.build = int(d.build); return d
+	# first start from a downloaded folder: use the copy of the game that came with it
+	var here := OS.get_executable_path().get_base_dir() + "/"
+	if FileAccess.file_exists(here + "game.pck") and FileAccess.file_exists(here + "version.json"):
+		var v = JSON.parse_string(FileAccess.get_file_as_string(here + "version.json"))
+		if v is Dictionary and v.has("build") and FileAccess.get_sha256(here + "game.pck") == str(v.sha256) and DirAccess.copy_absolute(here + "game.pck", ProjectSettings.globalize_path(DIR + "game.pck")) == OK:
+			var f := FileAccess.open(DIR + "installed.json", FileAccess.WRITE); f.store_string(JSON.stringify({"build":int(v.build),"version":str(v.version)})); f.close(); return {"build":int(v.build),"version":str(v.version)}
 	return {"build":0,"version":""}
 func _fetch(url: String) -> Array:
 	req.download_file = ""; if req.request(url) != OK: return [false, PackedByteArray()]
