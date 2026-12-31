@@ -1,7 +1,7 @@
 {
- "build": 3,
- "version": "1.1.0",
- "notes": "Laptop version with keyboard and mouse, Steam cover art",
- "size": 14762056,
- "sha256": "e6d96b440f3b8ea135327135efae45dd2d5cb65ffd6edaef073e0c1e086941ff"
+ "build": 4,
+ "version": "1.2.0",
+ "notes": "The Cold Night: a walkable area where words are acted out, and new music",
+ "size": 22063176,
+ "sha256": "c17a3675973aad43122b320b0d6db7162310dcdab35be0036d1dfe9e7c8f18e0"
 }
